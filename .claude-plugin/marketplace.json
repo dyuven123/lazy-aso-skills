@@ -1,18 +1,20 @@
 {
   "name": "lazy-aso-skills",
-  "owner": { "name": "Vladimir Diu", "url": "https://lazyaso.com" },
-  "metadata": { "description": "App Store skills built on measured data: naming, keyword doors, niche checks, portfolio decisions." },
+  "owner": {
+    "name": "Vladimir Diu",
+    "url": "https://lazyaso.com"
+  },
+  "metadata": {
+    "description": "One ASO skill built on measured data: naming, keyword doors, metadata, localizations, niche checks, portfolio decisions."
+  },
   "plugins": [
     {
       "name": "lazy-aso-skills",
-      "description": "App Store Optimization skills measured on 350,712 searches in 87 countries.",
+      "description": "App Store Optimization measured on 82,926 new apps across 350,712 searches in 87 countries.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/app-name-check",
-        "./skills/app-store-keyword-doors",
-        "./skills/app-niche-check",
-        "./skills/app-kill-or-grow"
+        "./skills/lazy-aso"
       ]
     }
   ]

@@ -1,12 +1,16 @@
-# Lazy ASO skills
+# Lazy ASO skill
 
-App Store skills for Claude Code, Cursor, Codex and any agent that reads `SKILL.md`, built on measured data instead of generic advice.
+One App Store Optimization skill for Claude Code, Cursor, Codex and any agent that reads `SKILL.md`. It's built on measured data, not ASO folklore.
 
-We followed **82,926 new apps across 350,712 App Store searches in 87 countries** and checked what got them into the top 10. Some popular advice didn't hold up:
+We followed **82,926 new apps across 350,712 App Store searches in 87 countries** and measured what got them into the top 10. Much of the standard advice didn't hold up:
 
-- **"Brand: keyword" titles rank like no keyword at all.** 3.5% of new apps reach the top 3 that way, against 9.1% when the search comes first and 2.9% with no keyword.
-- **"Find keywords where the top 10 is weak" didn't help.** New apps reached the top 3 there 6% of the time, against 12% on searches already crowded with apps named after them. What mattered was whether the search was still free as a name: 43%.
-- **Ratings aren't the gate.** 67% of new apps in a top 10 had fewer than 10 ratings.
+| Common advice | What we measured |
+|---|---|
+| Title `Brand: Keyword` | Ranks like no keyword: **3.5%** of new apps in the top 3, against **9.1%** with the search first and **15.2%** with the name exactly the search |
+| Target keywords where the top 10 is weak | **6%** in the top 3. Searches still free as a name: **43%** |
+| You need ratings to rank | **67%** of new apps in a top 10 had under 10 ratings |
+| Start with the biggest markets | Start where the name is free. English (U.K.) is read in **172 of 175** storefronts |
+| More screenshots help rank | 3–4 screenshots: 12% top 3; 9+: 8% |
 
 ```
 npx skills add dyuven123/lazy-aso-skills
@@ -19,19 +23,23 @@ Or as a Claude Code plugin:
 /plugin install lazy-aso-skills@lazy-aso-skills
 ```
 
-## Skills
+## What to ask
 
-| Skill | Ask your agent | What it does |
-|---|---|---|
-| [app-name-check](skills/app-name-check) | "What should I call this app in the US and Germany?" | Reads your project, finds searches that fit, checks them against live App Store results, writes the name, subtitle and keywords |
-| [app-store-keyword-doors](skills/app-store-keyword-doors) | "Which keywords can my new app actually rank for?" | Demand and winnability in one table; marks each search as a door, narrow or wall |
-| [app-niche-check](skills/app-niche-check) | "Should I build a habit tracker?" | Five gates before you write code: banned categories, demand, a free name, a real difference, whether newcomers survive |
-| [app-kill-or-grow](skills/app-kill-or-grow) | "Which of my apps should I focus on?" | Grow, fix or leave each app, from three numbers: real positions, installs, trials |
+- *"What should I call this app in the US and Germany?"*
+- *"Which keywords can my new app actually rank for? Write the title, subtitle and keyword field."*
+- *"Which countries and localizations should I add?"*
+- *"Audit my app's ASO."*
+- *"Should I build a habit tracker?"*
+- *"Which of my apps should I focus on?"*
 
-The scripts use Apple's public iTunes Search API. No key, no signup, no dependencies beyond Python 3:
+## How it works
+
+[`SKILL.md`](skills/lazy-aso/SKILL.md) holds the rules and routes each task to a reference: [naming](skills/lazy-aso/references/naming.md), [keyword doors](skills/lazy-aso/references/keyword-doors.md), [listing](skills/lazy-aso/references/listing.md), [localization](skills/lazy-aso/references/localization.md), [niche check](skills/lazy-aso/references/niche-check.md), [portfolio](skills/lazy-aso/references/portfolio.md).
+
+On its own, it checks live App Store results with two scripts. They use Apple's public iTunes Search API: no key, no signup, Python 3 only.
 
 ```
-python3 skills/app-niche-check/scripts/niche_scan.py "habit tracker" --country us --feature widget
+python3 skills/lazy-aso/scripts/niche_scan.py "habit tracker" --country us --feature widget
 ```
 
 ```json
@@ -40,14 +48,12 @@ python3 skills/app-niche-check/scripts/niche_scan.py "habit tracker" --country u
 
 A widget isn't a difference in that niche: 23 of 47 apps already mention one.
 
+With [Lazy ASO](https://lazyaso.com/?ref=github-skills) connected, the same skill adds Apple's official search demand in 87 countries, a measured top-10 chance for every free name, daily ranks, and upload to App Store Connect after your yes.
+
 ## Research
 
 - [New app names: what gets a new app into the top 10](https://lazyaso.com/research/new-app-names)
 - [The ultimate ASO guide for indie developers](https://lazyaso.com/guides/ultimate-aso-guide)
-
-## Want the demand numbers too?
-
-The public API shows who is already there, not how many people search. [Lazy ASO](https://lazyaso.com/?ref=github-skills) is a Mac app that gives your AI Apple's official search lists in 87 countries, every free name with a measured top-10 chance, daily rank checks and upload to App Store Connect.
 
 ## License
 
