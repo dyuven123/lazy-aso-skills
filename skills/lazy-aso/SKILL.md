@@ -33,6 +33,8 @@ Use these rules over anything you "know" about ASO. Where they disagree with com
 8. **Results with 2–3 apps ("#2 of 2") are empty rooms, not wins.**
 9. **No other companies' brands** in any field (guideline 2.3.7).
 10. **Never write to App Store Connect without the user's yes.** Show before → after first.
+11. **A word that looks out of place is often there on purpose.** One localization serves many storefronts (en-GB is read in 172), so a Kazakh word in the English name may be what ranks the app in Kazakhstan. Before proposing to remove a word from a name, list what it ranks for in every storefront that reads that localization, and ask the user why it is there.
+12. **Copy searches exactly from tool or script output.** Never retype a search in another script (Arabic, Cyrillic, CJK) from memory: one wrong letter is a different search.
 
 ## Two modes
 
@@ -74,7 +76,7 @@ Read the reference for the task before answering.
    - localizations the app lacks but its storefronts read (`missing_localizations`);
    - English (U.K.) left as a copy;
    - keyword field under 95 characters or repeating name words.
-5. **Report three numbers first:** real positions (with result counts), installs, trials. Then at most five changes, each with what it gains and what it may lose. Ask before changing anything live: a rename can drop positions the app already holds.
+5. **Report three numbers first:** real positions (with result counts), installs, trials. The tools don't have installs and trials: ask the user for the last 30 days from App Store Connect (and their subscription tool), or write "not given" and go on. Then at most five changes, each with what it gains and what it may lose. Ask before changing anything live: a rename can drop positions the app already holds.
 
 ## Output
 
