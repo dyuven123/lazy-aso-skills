@@ -48,6 +48,17 @@ python3 skills/aso/scripts/niche_scan.py "habit tracker" --country us --feature 
 
 A widget isn't a difference in that niche: 23 of 47 apps already mention one.
 
+## API key (optional)
+
+A free key adds Apple's official search demand and the measured top-10 chance to the scripts: get one at [lazyaso.com/key](https://lazyaso.com/key). It allows 20 requests a day.
+
+```
+export LAZY_ASO_KEY=...
+python3 skills/aso/scripts/lazy_aso_api.py keyword "sky map" --country us
+```
+
+`npx skills` needs Node 22+.
+
 With [Lazy ASO](https://lazyaso.com/?ref=github-skills) connected, the same skill adds Apple's official search demand in 87 countries, a measured top-10 chance for every free name, daily ranks, and upload to App Store Connect after your yes.
 
 ## Research

@@ -52,3 +52,14 @@ A search that is another app's name is hidden or capped at maybe. If the user kn
 ## Safety
 
 Every tool that writes to App Store Connect works in two steps: a dry run that shows exactly what changes, then the write with a confirm code. Show the user before → after and wait for a yes. Nothing ever submits a version for review.
+
+## Key mode (no MCP, `LAZY_ASO_KEY` set)
+
+`scripts/lazy_aso_api.py` covers the research part only. It does not read or write App Store Connect.
+
+| Job | Command |
+|---|---|
+| One search in depth: demand, call, top-10 chance, who is named with it | `python3 scripts/lazy_aso_api.py keyword "<search>" --country us` |
+| Searches whose name is still free, by top-10 chance | `python3 scripts/lazy_aso_api.py doors --country us --min-demand 30 --limit 20` |
+
+The fields are the same as in the MCP `keyword` tool: read `call` and `call_why` first. A search that is not in the data returns `{"in_data": false}`: write "no measurement", not zero. A free key returns 5 rows from `doors` and allows 20 requests a day; `remaining_today` in the output shows what is left. Exit code 2 means no valid key; continue with `name_check.py` and `niche_scan.py`.
