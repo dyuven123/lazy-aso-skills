@@ -1,0 +1,19 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  frontmatter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SKILL.md frontmatter parses as YAML and has name + description
+        run: |
+          for f in skills/*/SKILL.md; do
+            ruby -ryaml -e 'fm = File.read(ARGV[0], encoding: "UTF-8").split(/^---\s*$/)[1]
+              d = YAML.safe_load(fm)
+              abort "#{ARGV[0]}: no name" unless d["name"].is_a?(String) && !d["name"].empty?
+              abort "#{ARGV[0]}: no description" unless d["description"].is_a?(String)
+              abort "#{ARGV[0]}: description over 1024 chars" if d["description"].length > 1024
+              puts "#{ARGV[0]}: ok (#{d["name"]})"' "$f"
+          done
+      - name: Scripts compile
+        run: python3 -m py_compile skills/*/scripts/*.py
