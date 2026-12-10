@@ -1,5 +1,5 @@
 ---
-name: lazy-aso
+name: aso
 description: App Store Optimization (ASO) for iOS apps, built on measured data instead of generic advice - 82,926 new apps followed across 350,712 App Store searches in 87 countries. Names an app so people find it, picks keywords a new app can actually rank for, writes the title, subtitle and keyword field, plans localizations and countries, checks an app idea before building, and decides which apps in a portfolio to grow. Use for any ASO task - app name, keyword research, metadata, subtitle, keyword field, localization, "why is nobody finding my app", "which countries", "should I build this app", ASO audit. Works on its own with Apple's public API; with the Lazy ASO MCP server connected it adds Apple's official search demand and writes to App Store Connect. Load this skill before calling any lazy-aso tool: the tools give numbers, this skill says how to read them and what to propose.
 ---
 

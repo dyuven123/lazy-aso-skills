@@ -34,12 +34,12 @@ Or as a Claude Code plugin:
 
 ## How it works
 
-[`SKILL.md`](skills/lazy-aso/SKILL.md) holds the rules and routes each task to a reference: [naming](skills/lazy-aso/references/naming.md), [keyword doors](skills/lazy-aso/references/keyword-doors.md), [listing](skills/lazy-aso/references/listing.md), [localization](skills/lazy-aso/references/localization.md), [niche check](skills/lazy-aso/references/niche-check.md), [portfolio](skills/lazy-aso/references/portfolio.md).
+[`SKILL.md`](skills/aso/SKILL.md) holds the rules and routes each task to a reference: [naming](skills/aso/references/naming.md), [keyword doors](skills/aso/references/keyword-doors.md), [listing](skills/aso/references/listing.md), [localization](skills/aso/references/localization.md), [niche check](skills/aso/references/niche-check.md), [portfolio](skills/aso/references/portfolio.md).
 
 On its own, it checks live App Store results with two scripts. They use Apple's public iTunes Search API: no key, no signup, Python 3 only.
 
 ```
-python3 skills/lazy-aso/scripts/niche_scan.py "habit tracker" --country us --feature widget
+python3 skills/aso/scripts/niche_scan.py "habit tracker" --country us --feature widget
 ```
 
 ```json
